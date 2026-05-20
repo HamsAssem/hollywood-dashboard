@@ -1,0 +1,32 @@
+{
+  "name": "sahel_summer_2026_sale",
+  "language": "en",
+  "category": "MARKETING",
+  "components": [
+    {
+      "type": "HEADER",
+      "format": "IMAGE",
+      "example": {
+        "header_handle": ["4::aW1hZ2UvcG5n:ARbu4ZTfSQ5XNGogUhon1VrlqFyd4CtIW23HYo-rJNad1jR1wz2-U_v-Oc4xagiRTznDpbF8389WjAjJydkq02ONGzVo6fFMW5tXC9ezyywsjA:e:1778329211:730579912372955:100016584759308:ARbsp8qqUi9JQD8NKaw"]
+      }
+    },
+    {
+      "type": "BODY",
+      "text": "Sahel Is Calling… Are You Ready? 🌴☀️\nSummer 2026 Has Arrived — Discover Your Perfect Sahel Look 👑\n\n🎁 10% OFF With Code: SUM10\n⏳ Limited Pieces — Don't Miss Out"
+    },
+    {
+      "type": "BUTTONS",
+      "buttons": [
+        {
+          "type": "URL",
+          "text": "Shop Now",
+          "url": "https://beauty-bareg.net/collections/new-items-2026"
+        },
+        {
+          "type": "COPY_CODE",
+          "example": "SUM10"
+        }
+      ]
+    }
+  ]
+}

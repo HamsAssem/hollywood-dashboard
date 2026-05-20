@@ -1,0 +1,5 @@
+-- Add columns for message edit/delete functionality
+ALTER TABLE messages ADD COLUMN IF NOT EXISTS edited_at TIMESTAMPTZ DEFAULT NULL;
+ALTER TABLE messages ADD COLUMN IF NOT EXISTS edited_content TEXT DEFAULT NULL;
+ALTER TABLE messages ADD COLUMN IF NOT EXISTS deleted_at TIMESTAMPTZ DEFAULT NULL;
+ALTER TABLE messages ADD COLUMN IF NOT EXISTS wa_message_id TEXT DEFAULT NULL;

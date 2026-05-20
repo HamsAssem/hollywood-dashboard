@@ -1,0 +1,12 @@
+{
+  "crons": [
+    {
+      "path": "/api/inbox/backup?cron=1",
+      "schedule": "0 0 * * *"
+    },
+    {
+      "path": "/api/campaigns/cron",
+      "schedule": "0 8 * * *"
+    }
+  ]
+}
