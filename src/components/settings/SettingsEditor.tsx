@@ -219,7 +219,15 @@ function ConnectorsSection({ s, setS }: { s: TenantConfig; setS: (s: TenantConfi
     <Section title="Connectors" desc="Where does each tab's data come from? Bearer tokens stay server-side.">
       {s.tabs.length === 0 && (<div style={{ padding: 16, background: '#fef3c7', borderRadius: 8, color: '#78350f', fontSize: 13 }}>Enable at least one tab first.</div>)}
       {s.tabs.map((tab) => {
-        const c = (s.connectors[tab] ?? { kind: 'mock' }) as Partial<RestConnectorConfig> & { kind: ConnectorConfig['kind'] }
+        // Cast loosely so TypeScript doesn't narrow `kind` to 'rest' only
+        // (we render different markup for 'supabase' and 'mock' too).
+        const c = (s.connectors[tab] ?? { kind: 'mock' }) as {
+          kind: ConnectorConfig['kind']
+          baseUrl?: string
+          listPath?: string
+          updatePath?: string
+          authToken?: string
+        }
         return (
           <div key={tab} style={{ padding: 16, marginBottom: 16, border: '1px solid #e2e8f0', borderRadius: 10, background: '#fff' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
@@ -270,6 +278,7 @@ function Field({ label, children, help }: { label: string; children: React.React
   )
 }
 function Row({ children }: { children: React.ReactNode }) { return <div style={{ display: 'flex', gap: 16 }}>{children}</div> }
+
 function ColorRow({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
   return (
     <div style={{ display: 'flex', gap: 12, alignItems: 'center', marginBottom: 10 }}>
