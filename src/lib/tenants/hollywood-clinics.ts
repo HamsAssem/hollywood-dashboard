@@ -2,7 +2,7 @@ import type { TenantConfig } from '../tenant-config'
 
 /**
  * Reference tenant — Hollywood Clinics. Acts as both the actual customer #1
- * AND the canonical example for the onboarding form (Phase 2) to clone.
+ * The single tenant served by this build.
  */
 export const hollywoodClinics: TenantConfig = {
   slug: 'hollywood-clinics',

@@ -67,6 +67,7 @@ export interface InboxMessage {
   editedAt?: string | null
   deletedAt?: string | null
   waMessageId?: string | null
+  deliveryStatus?: 'sent' | 'delivered' | 'read' | 'failed'
 }
 
 export interface InboxCustomer {

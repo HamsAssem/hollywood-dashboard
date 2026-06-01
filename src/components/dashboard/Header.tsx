@@ -27,7 +27,7 @@ export default function Header() {
   const wordmarkFont = tenant.brand.wordmarkFont ?? 'Georgia, "Times New Roman", serif'
   const wordmarkItalic = tenant.brand.wordmarkItalic !== false
   const chatbotEnabled = tenant.features?.chatbotToggle !== false
-  const settingsHref = `/${tenant.slug}/settings`
+  const settingsHref = `/settings`
 
   const {
     mode, setMode,
@@ -186,11 +186,10 @@ export default function Header() {
                 >
                   <div style={{ padding: '14px 16px', borderBottom: '1px solid #f1f5f9' }}>
                     <div style={{ fontSize: 13, fontWeight: 700, color: COLORS.text }}>{tenant.name}</div>
-                    <div style={{ fontSize: 11, color: COLORS.muted, fontFamily: 'monospace', marginTop: 2 }}>/{tenant.slug}</div>
+                    <div style={{ fontSize: 11, color: COLORS.muted, marginTop: 2 }}>{tenant.tagline ?? 'Command Center'}</div>
                   </div>
-                  <MenuLink href={settingsHref} icon="⚙">Settings & connectors</MenuLink>
-                  <MenuLink href={`/${tenant.slug}/dashboard`} icon="📊">View dashboard</MenuLink>
-                  <MenuLink href="/" icon="🏠">Back to home</MenuLink>
+                  <MenuLink href={settingsHref} icon="⚙">Settings</MenuLink>
+                  <MenuLink href="/" icon="📊">Dashboard</MenuLink>
                 </div>
               </>
             )}

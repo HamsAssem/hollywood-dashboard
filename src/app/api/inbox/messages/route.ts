@@ -25,7 +25,7 @@ export async function GET(req: Request) {
     let q = supabase
       .from('messages')
       .select(
-        'id, conversation_id, role, content, media_urls, media_analysis, intent, confidence, model, tool_calls, requires_review, review_reason, reviewed_at, was_sent, staff_name, created_at, edited_at, deleted_at, wa_message_id',
+        'id, conversation_id, role, content, media_urls, media_analysis, intent, confidence, model, tool_calls, requires_review, review_reason, reviewed_at, was_sent, staff_name, created_at, edited_at, deleted_at, wa_message_id, delivery_status, delivered_at, read_at',
       )
       .eq('conversation_id', conversationId)
       .is('deleted_at', null)

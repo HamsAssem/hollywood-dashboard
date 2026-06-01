@@ -192,11 +192,7 @@ function MessageBubble({
               • {msg.model.includes('opus') ? 'Opus' : 'Haiku'}
             </span>
           )}
-          {msg.wasSent && (
-            <span className="text-[10px]" style={{ color: '#059669' }}>
-              • sent
-            </span>
-          )}
+          {msg.wasSent && <DeliveryTicks status={msg.deliveryStatus} />}
           {msg.confidence && (
             <span
               className="text-[10px] px-1 py-0.5 rounded"
@@ -311,6 +307,29 @@ function MessageBubble({
         )}
       </div>
     </div>
+  )
+}
+
+/**
+ * WhatsApp-style delivery ticks for outbound messages.
+ *  sent      → single grey check
+ *  delivered → double grey check
+ *  read      → double blue check
+ *  failed    → red mark
+ *  (no status yet) → single grey check, treated as "sent"
+ */
+function DeliveryTicks({ status }: { status?: 'sent' | 'delivered' | 'read' | 'failed' }) {
+  if (status === 'failed') {
+    return <span className="text-[11px]" style={{ color: '#dc2626' }} title="Failed to send">{'\u2717'}</span>
+  }
+  const isRead = status === 'read'
+  const isDelivered = status === 'delivered' || isRead
+  const color = isRead ? '#53bdeb' : '#94a3b8'
+  const label = isRead ? 'Read' : isDelivered ? 'Delivered' : 'Sent'
+  return (
+    <span className="text-[11px] leading-none" style={{ color }} title={label}>
+      {isDelivered ? '\u2713\u2713' : '\u2713'}
+    </span>
   )
 }
 

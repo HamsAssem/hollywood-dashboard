@@ -379,7 +379,40 @@ async function handleStatus(st: MetaStatus) {
     }
   }
 
-  // ─── Inbox message tracking (mark delivered/read in chat.messages) ──────
+  // ─── Inbox message tracking (mark sent/delivered/read in chat.messages) ──
+  try {
+    const { getChatServerClient } = await import('@/lib/chat/supabase-server')
+    const chat = getChatServerClient()
+    const now = new Date().toISOString()
+    const updates: Record<string, unknown> = {}
+    if (st.status === 'delivered') {
+      updates.delivery_status = 'delivered'
+      updates.delivered_at = now
+    } else if (st.status === 'read') {
+      updates.delivery_status = 'read'
+      updates.read_at = now
+      updates.delivered_at = now // ensure delivered is implied
+    } else if (st.status === 'sent') {
+      updates.delivery_status = 'sent'
+    } else if (st.status === 'failed') {
+      updates.delivery_status = 'failed'
+      updates.error = st.errors?.map((e) => e.message).join('; ') ?? null
+    }
+    if (Object.keys(updates).length > 0) {
+      // Don't downgrade a 'read' message back to 'delivered' if events arrive out of order
+      const { data: existing } = await chat
+        .from('messages')
+        .select('id, delivery_status')
+        .eq('external_message_id', st.id)
+        .maybeSingle()
+      if (existing && !(existing.delivery_status === 'read' && st.status === 'delivered')) {
+        await chat.from('messages').update(updates).eq('id', existing.id)
+      }
+    }
+  } catch (e) {
+    console.warn('[wa status] inbox message update failed:', e)
+  }
+
   if (st.status === 'failed') {
     console.warn(`[wa status] message ${st.id} failed:`, st.errors)
   }

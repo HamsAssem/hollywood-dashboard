@@ -90,6 +90,7 @@ type MessageRow = {
   edited_at: string | null
   deleted_at: string | null
   wa_message_id: string | null
+  delivery_status: 'sent' | 'delivered' | 'read' | 'failed' | null
 }
 
 export function mapConversation(
@@ -177,5 +178,6 @@ export function mapMessage(row: MessageRow): InboxMessage {
     editedAt: row.edited_at ?? undefined,
     deletedAt: row.deleted_at ?? undefined,
     waMessageId: row.wa_message_id ?? undefined,
+    deliveryStatus: row.delivery_status ?? undefined,
   }
 }
